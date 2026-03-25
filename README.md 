@@ -1,0 +1,77 @@
+# VaR Engine: Complete Market Risk Toolkit
+
+A Python-based Value-at-Risk engine implementing three industry-standard methods with back-testing, portfolio optimization, and risk attribution.
+
+## Overview
+
+This project builds a complete market risk measurement system for a Rs 1 Crore Indian equity portfolio (Reliance, TCS, Infosys, HDFC Bank, ITC). It demonstrates the core quantitative methods used by bank trading desks and risk management teams.
+
+## Methods Implemented
+
+| Method | Approach | Key Strength |
+|--------|----------|-------------|
+| **Parametric VaR** | Normal distribution formula | Fast computation |
+| **Historical Simulation** | Sort actual past P&L | Captures fat tails |
+| **Monte Carlo** | Cholesky-correlated random scenarios | Flexible, scalable |
+
+## Key Results
+
+- **99% Historical VaR**: ~3.2% of portfolio value per day
+- **Back-test Result**: Historical simulation **PASSED** Kupiec test; Parametric and Monte Carlo **FAILED** due to normality assumption
+- **Key Insight**: Normal distribution underestimates tail risk by ~23% at 99% confidence
+- **Portfolio Optimization**: Max Sharpe portfolio achieves 0.56 Sharpe vs 0.48 for equal-weight
+
+## Project Structure
+```
+01-var-engine/
+  day01_returns.ipynb          # Stock data, returns, correlations
+  day02_risk_measures.ipynb    # Volatility, Sharpe, drawdown
+  day03_simulation.ipynb       # Monte Carlo simulation, probability analysis
+  day04_loan_book.ipynb        # Synthetic lending portfolio (5,000 loans)
+  day05_regression.ipynb       # Logistic regression credit model
+  day06_parametric_var.ipynb   # Parametric (variance-covariance) VaR
+  day07_historical_var.ipynb   # Historical simulation VaR + Expected Shortfall
+  day08_monte_carlo_var.ipynb  # Monte Carlo VaR with Cholesky decomposition
+  day09_backtesting.ipynb      # Rolling back-test + Kupiec POF test
+  day10_portfolio_optimization.ipynb  # Efficient frontier + Sharpe optimization
+  var_engine_final.ipynb       # Complete engine summary + dashboard
+  synthetic_loan_book.csv      # Generated lending portfolio data
+  requirements.txt             # Python dependencies
+  README.md                    # This file
+```
+
+## How to Run
+```bash
+# Clone the repository
+git clone [your-repo-url]
+cd 01-var-engine
+
+# Install dependencies
+pip install -r requirements.txt
+
+# Open the summary notebook
+jupyter notebook var_engine_final.ipynb
+```
+
+## Technical Details
+
+- **Data**: 5 years of daily closing prices (2019-2024) from Yahoo Finance
+- **VaR Confidence Levels**: 95% and 99%
+- **Back-test Window**: 250-day rolling lookback, tested over ~1,200 days
+- **Monte Carlo**: 100,000 Cholesky-correlated simulations
+- **Optimization**: scipy.optimize with SLSQP, constraints on weights
+
+## Skills Demonstrated
+
+- Python (pandas, numpy, scipy, scikit-learn, matplotlib)
+- Statistical modelling (distributions, hypothesis testing, regression)
+- Financial mathematics (VaR, ES, Sharpe ratio, portfolio theory)
+- Monte Carlo simulation with correlated random variables
+- Model validation and back-testing
+- Portfolio optimization (Markowitz mean-variance framework)
+
+
+
+
+
+-
